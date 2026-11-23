@@ -1,2 +1,2 @@
-document/build/
+document/build/*
 !document/build/main.pdf
