@@ -10,35 +10,59 @@
 
 ## Research Question
 
-> **When the share of students in vocational education changes in a country, do that country's WorldSkills results change with it?**
+> **Are changes in national vocational training and general education indicators associated with subsequent changes in a country's WorldSkills performance?**
 
-We focus on one factor: the share of upper-secondary students enrolled in vocational programmes. WorldSkills competitors are young people who mostly come out of vocational training, so this is the factor we expect to matter most directly.
+We deliberately keep the question broad and exploratory: instead of testing a single factor, we look at several indicators of a country's vocational training and general education system and see which of them move together with WorldSkills results.
 
-We look at changes over time within each country, not at differences between countries. Comparing a country with its own earlier self removes stable national characteristics (size, culture, how long it has taken part in WorldSkills) that would otherwise confound a comparison between countries.
+We look at changes over time within each country, not at differences between countries. Comparing a country with its own earlier self removes stable national characteristics (size, culture, language, how long it has taken part in WorldSkills) that would otherwise confound a comparison between countries.
 
-**Hypothesis:** An increase in a country's vocational enrollment share is followed by an improvement in its WorldSkills results. Competitors are at most 22 years old (25 in a few skills), so we expect the effect with a delay of several years and will compare different lags.
+**Sub-questions:**
+
+1. Do increases in vocational training indicators (e.g. share of students in vocational or work-based programmes, VET spending) precede improvements in WorldSkills performance?
+2. Do changes in general education indicators (e.g. PISA scores, preschool enrollment, education spending) precede changes in WorldSkills performance?
+3. How long is the delay between a change in an indicator and a change in WorldSkills results?
+4. Do these relationships hold after accounting for changes in GDP per capita?
+
+**Expected time lags:** Competitors are at most 22 years old (25 in a few skills), so an indicator can only show up in WorldSkills results years after it was measured:
+
+| Indicator | Measured at age | Shows up at WorldSkills roughly |
+|-----------|-----------------|---------------------------------|
+| Preschool enrollment | 3–5 | 15–18 years later |
+| PISA scores | 15 | 5–7 years later |
+| Vocational enrollment / work-based learning | 15–19 | 2–5 years later |
+| VET spending, reforms | system level | 3–5 years later |
+
+For example, students tested in PISA 2015 (born around 2000) were in the right age range for WorldSkills 2019–2024.
 
 ## Data
 
-| Data | Role | Description | Source |
-|------|------|-------------|--------|
-| WorldSkills results | Outcome | Results and rankings from the last 16 WorldSkills competitions: every skill (crafts, software, services, …) and the placement of each country's competitor | [results.worldskills.org](https://results.worldskills.org) (`dataset.json`) |
-| Vocational enrollment | Explanatory variable | Share of upper-secondary students enrolled in vocational programmes, per country and year | e.g. UNESCO / OECD |
-| GDP per capita | Control | Economic strength of each participating country per year | e.g. World Bank |
+### WorldSkills results (outcome)
 
-## Scope and Methods
+`dataset.json` contains the official results from [results.worldskills.org](https://results.worldskills.org): 12,827 results from 15 world championships (St. Gallen 1997 to Shanghai 2026), covering 79 countries and regions. Each result records the skill, the competition, the country (member), the competitor(s), the mark, the placement and the medal (Gold, Silver, Bronze, Medallion for Excellence).
 
-- **Unit of analysis:** country × competition (year). Only countries with several participations and vocational enrollment data for the matching years are included.
-- **Outcome measure:** national performance at each competition, e.g. medals, points or average placement, normalised for the number of competitors.
-- **Exploration:** time series of vocational enrollment and WorldSkills performance per country, and scatter plots of changes in one against changes in the other.
-- **Modelling:** panel regression of national performance on (lagged) vocational enrollment share, with country fixed effects so that only changes within a country are used.
-- **Controls:**
-  - GDP per capita
-  - the number of competitors a country sends
-  - host-country advantage
-- **Out of scope:**
-  - Education spending and PISA results. We may add them as extensions once the main question is answered.
-  - Individual competitors' results. We look at aggregate national performance only.
+### Country indicators
+
+| Dimension | Indicator | Source |
+|-----------|-----------|--------|
+| Vocational training: size | Share of upper-secondary students in vocational programmes; share of those in work-based or dual programmes | UNESCO Institute for Statistics, OECD Education at a Glance, Cedefop |
+| Vocational training: investment | Spending per vocational student or VET spending as % of GDP | OECD, Eurostat |
+| General education: quality | PISA mathematics, science and reading scores | OECD PISA |
+| General education: access | Preschool enrollment (ages 3–5), upper-secondary completion rate | UNESCO Institute for Statistics, OECD |
+| General education: investment | Public education spending as % of GDP | World Bank World Development Indicators, UNESCO Institute for Statistics |
+| Controls | GDP per capita, population | World Bank World Development Indicators |
+| Controls | Host country, years of membership, skills entered | WorldSkills International (`dataset.json`) |
+
+We start with the indicators that have broad country coverage (UNESCO, World Bank, PISA). Indicators that mostly cover OECD and EU countries (work-based learning, VET spending) are used for a smaller subset of countries.
+
+The indicator series are collected for roughly 2000–2026 so that lagged values are available for every competition in the analysis.
+
+## Scope
+
+- **Time window:** the eight competitions from 2011 to 2026 (London 2011, Leipzig 2013, São Paulo 2015, Abu Dhabi 2017, Kazan 2019, Special Edition 2022, Lyon 2024, Shanghai 2026). The 2022 Special Edition was held in a different, decentralised format and is treated separately.
+- **Countries:** only countries with at least 3–4 participations in this window and indicator data for the matching years.
+- **Level:** aggregate national performance per competition, not individual competitors' results.
+- **Out of scope:** labour-market indicators (youth unemployment, NEET rate, manufacturing share). We may add them as extensions.
+- **Associations, not causation:** WorldSkills success may itself drive investment in vocational training, and national preparation programmes for competitors can raise results independently of the education system.
 
 ## Repository Structure
 
