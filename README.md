@@ -54,12 +54,12 @@ For example, students tested in PISA 2015 (born around 2000) were in the right a
 
 We start with the indicators that have broad country coverage (UNESCO, World Bank, PISA). Indicators that mostly cover OECD and EU countries (work-based learning, VET spending) are used for a smaller subset of countries.
 
-The indicator series are collected for roughly 2000–2026 so that lagged values are available for every competition in the analysis.
+The indicator series are collected as far back as they are available, so that lagged values can be matched to as many competitions as possible.
 
 ## Scope
 
-- **Time window:** the eight competitions from 2011 to 2026 (London 2011, Leipzig 2013, São Paulo 2015, Abu Dhabi 2017, Kazan 2019, Special Edition 2022, Lyon 2024, Shanghai 2026). The 2022 Special Edition was held in a different, decentralised format and is treated separately.
-- **Countries:** only countries with at least 3–4 participations in this window and indicator data for the matching years.
+- **Time window:** all 15 world championships in the dataset, from St. Gallen 1997 to Shanghai 2026. How far back an indicator can be used depends on its data coverage and its time lag: PISA started in 2000, for example, so lagged PISA scores can only be matched to competitions from the mid-2000s onwards. The 2022 Special Edition was held in a different, decentralised format and is treated separately.
+- **Countries:** only countries with at least 3–4 participations and indicator data for the matching years.
 - **Level:** aggregate national performance per competition, not individual competitors' results.
 - **Out of scope:** labour-market indicators (youth unemployment, NEET rate, manufacturing share). We may add them as extensions.
 - **Associations, not causation:** WorldSkills success may itself drive investment in vocational training, and national preparation programmes for competitors can raise results independently of the education system.
