@@ -1,4 +1,4 @@
-# How to Get Better at WorldSkills
+# How to get Better at WorldSkills
 
 **Data Literacy, Group 15**: Philipp Böhm (7618578), Katharina Hamann (6391128), Johannes Ritzenhoff (7685284), Miklas Schmidt (7669583), TA: Linda Ulmer
 
